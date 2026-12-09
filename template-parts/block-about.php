@@ -15,7 +15,7 @@ $block_about_image = get_field('block_about_image', $page_id);
 
 <?php if($block_about_text) { ?>
 
-    <section class="text-image position-relative">
+    <section class="text-image position-relative d-none d-lg-block">
         <?php if($block_about_image) { ?>
             <figure class="text-image__image d-none d-lg-block">
                 <img src="<?php echo $block_about_image['url']; ?>" alt="<?php echo $block_about_image['alt']; ?>">

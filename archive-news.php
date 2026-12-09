@@ -7,6 +7,20 @@
  *
  */
 ## Удаляет "Рубрика: ", "Метка: " и т.д. из заголовка архива
+
+
+// Закрываем страницу
+// Указываем новый URL (обязательно с протоколом!)
+$newUrl = 'https://sim-style.ru/blog/';
+
+// Явно задаём код 301 для постоянного редиректа
+header('HTTP/1.1 301 Moved Permanently');
+header('Location: ' . $newUrl);
+
+// Обязательно сразу завершаем скрипт, чтобы ничего после не выполнилось
+exit();
+
+
 add_filter('get_the_archive_title', function ($title) {
 	return preg_replace('~^[^:]+: ~', '', $title);
 });
